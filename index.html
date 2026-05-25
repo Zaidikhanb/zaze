@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zaid Ashiq - App Download</title>
+    <style>
+        :root {
+            --bg: #0a0a0f;
+            --card-bg: #13131a;
+            --accent: #6c5ce7;
+            --accent-glow: #a29bfe;
+            --text: #e4e4e7;
+            --subtext: #a1a1aa;
+            --border: #27272a;
+            --success: #22c55e;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background: var(--bg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* Animated background grid */
+        body::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background:
+                radial-gradient(ellipse at 30% 20%, rgba(108, 92, 231, 0.08) 0%, transparent 60%),
+                radial-gradient(ellipse at 70% 70%, rgba(162, 155, 254, 0.06) 0%, transparent 60%),
+                radial-gradient(ellipse at 50% 50%, rgba(34, 197, 94, 0.03) 0%, transparent 70%);
+            z-index: 0;
+            animation: bgPulse 8s ease-in-out infinite;
+        }
+
+        @keyframes bgPulse {
+            0%,
+            100% {
+                opacity: 0.8;
+            }
+            50% {
+                opacity: 1;
+            }
+        }
+
+        /* Subtle floating particles */
+        .particles {
+            position: absolute;
+            inset: 0;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .particle {
+            position: absolute;
+            width: 2px;
+            height: 2px;
+            background: var(--accent-glow);
+            border-radius: 50%;
+            animation: floatUp linear infinite;
+            opacity: 0;
+        }
+
+        @keyframes floatUp {
+            0% {
+                transform: translateY(100vh) scale(0);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.7;
+            }
+            60% {
+                opacity: 0.3;
+            }
+            100% {
+                transform: translateY(-10vh) scale(1.5);
+                opacity: 0;
+            }
+        }
+
+        .container {
+            position: relative;
+            z-index: 1;
+            width: 90%;
+            max-width: 500px;
+            animation: fadeInUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .card {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 24px;
+            padding: 48px 36px 40px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            box-shadow:
+                0 20px 60px rgba(0, 0, 0, 0.5),
+                0 0 0 1px rgba(255, 255, 255, 0.03) inset,
+                0 1px 0 rgba(255, 255, 255, 0.03) inset;
+            backdrop-filter: blur(10px);
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60%;
+            height: 1px;
+            background: linear-gradient(90deg,
+                    transparent,
+                    rgba(162, 155, 254, 0.5),
+                    var(--accent),
+                    rgba(162, 155, 254, 0.5),
+                    transparent);
+            animation: shimmer 3s ease-in-out infinite;
+        }
+
+        @keyframes shimmer {
+            0%,
+            100% {
+                opacity: 0.5;
+                width: 60%;
+            }
+            50% {
+                opacity: 1;
+                width: 80%;
+            }
+        }
+
+        .icon-wrapper {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 72px;
+            height: 72px;
+            border-radius: 20px;
+            background: linear-gradient(135deg, rgba(108, 92, 231, 0.2), rgba(162, 155, 254, 0.1));
+            border: 1px solid rgba(108, 92, 231, 0.3);
+            margin-bottom: 24px;
+            position: relative;
+            animation: iconPulse 2.5s ease-in-out infinite;
+        }
+
+        @keyframes iconPulse {
+            0%,
+            100% {
+                box-shadow: 0 0 20px rgba(108, 92, 231, 0.2), 0 0 60px rgba(108, 92, 231, 0.05);
+            }
+            50% {
+                box-shadow: 0 0 35px rgba(108, 92, 231, 0.4), 0 0 80px rgba(108, 92, 231, 0.12);
+            }
+        }
+
+        .icon-wrapper svg {
+            width: 32px;
+            height: 32px;
+            stroke: var(--accent-glow);
+            fill: none;
+            stroke-width: 2;
+            animation: bounceIcon 2s ease-in-out infinite;
+        }
+
+        @keyframes bounceIcon {
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+            30% {
+                transform: translateY(-6px);
+            }
+            50% {
+                transform: translateY(0);
+            }
+            70% {
+                transform: translateY(-3px);
+            }
+        }
+
+        h1 {
+            font-size: 1.75rem;
+            font-weight: 700;
+            color: var(--text);
+            margin-bottom: 8px;
+            letter-spacing: -0.02em;
+        }
+
+        .badge {
+            display: inline-block;
+            background: rgba(108, 92, 231, 0.15);
+            color: var(--accent-glow);
+            font-size: 0.8rem;
+            font-weight: 600;
+            padding: 4px 14px;
+            border-radius: 20px;
+            margin-bottom: 20px;
+            letter-spacing: 0.03em;
+            border: 1px solid rgba(108, 92, 231, 0.25);
+        }
+
+        .message {
+            color: var(--subtext);
+            font-size: 0.95rem;
+            line-height: 1.6;
+            margin-bottom: 28px;
+        }
+
+        .message strong {
+            color: var(--text);
+            font-weight: 600;
+        }
+
+        .download-status {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 14px 20px;
+            border-radius: 14px;
+            background: rgba(34, 197, 94, 0.08);
+            border: 1px solid rgba(34, 197, 94, 0.2);
+            margin-bottom: 20px;
+            color: var(--success);
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+            animation: statusGlow 2s ease-in-out infinite;
+        }
+
+        @keyframes statusGlow {
+            0%,
+            100% {
+                box-shadow: 0 0 0 rgba(34, 197, 94, 0);
+            }
+            50% {
+                box-shadow: 0 0 25px rgba(34, 197, 94, 0.2);
+            }
+        }
+
+        .download-status .dot {
+            width: 9px;
+            height: 9px;
+            border-radius: 50%;
+            background: var(--success);
+            animation: dotBlink 1s ease-in-out infinite;
+        }
+
+        @keyframes dotBlink {
+            0%,
+            100% {
+                opacity: 1;
+                box-shadow: 0 0 8px var(--success);
+            }
+            50% {
+                opacity: 0.3;
+                box-shadow: 0 0 2px var(--success);
+            }
+        }
+
+        .spinner {
+            width: 20px;
+            height: 20px;
+            border: 2.5px solid rgba(255, 255, 255, 0.15);
+            border-top-color: var(--accent-glow);
+            border-radius: 50%;
+            animation: spin 0.7s linear infinite;
+            display: inline-block;
+        }
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 14px 32px;
+            border-radius: 14px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            cursor: pointer;
+            border: none;
+            transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+            letter-spacing: 0.01em;
+            text-decoration: none;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-primary {
+            background: var(--accent);
+            color: #fff;
+            box-shadow: 0 8px 30px rgba(108, 92, 231, 0.35);
+        }
+
+        .btn-primary:hover {
+            background: #7c6ff7;
+            box-shadow: 0 12px 40px rgba(108, 92, 231, 0.5);
+            transform: translateY(-2px);
+        }
+        .btn-primary:active {
+            transform: scale(0.97);
+            box-shadow: 0 4px 15px rgba(108, 92, 231, 0.3);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--subtext);
+            border: 1px solid var(--border);
+            margin-top: 8px;
+        }
+
+        .btn-outline:hover {
+            border-color: var(--accent-glow);
+            color: var(--text);
+            background: rgba(255, 255, 255, 0.02);
+        }
+
+        .footer-note {
+            margin-top: 16px;
+            font-size: 0.78rem;
+            color: #52525b;
+            letter-spacing: 0.02em;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        /* Responsive */
+        @media (max-width: 480px) {
+            .card {
+                padding: 32px 20px 28px;
+                border-radius: 20px;
+            }
+            h1 {
+                font-size: 1.4rem;
+            }
+            .btn {
+                padding: 12px 24px;
+                font-size: 0.88rem;
+            }
+            .icon-wrapper {
+                width: 56px;
+                height: 56px;
+                border-radius: 16px;
+            }
+            .icon-wrapper svg {
+                width: 26px;
+                height: 26px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Floating particles -->
+    <div class="particles" id="particles"></div>
+
+    <!-- Main card -->
+    <div class="container">
+        <div class="card">
+            <!-- Icon -->
+            <div class="icon-wrapper">
+                <!-- Download / Android icon -->
+                <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M12 3v12m0 0l-4-4m4 4l4-4" stroke-linecap="round" stroke-linejoin="round"/>
+                    <rect x="4" y="15" width="16" height="4" rx="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    <circle cx="12" cy="3" r="1.5" fill="currentColor" stroke="none"/>
+                </svg>
+            </div>
+
+            <!-- Title -->
+            <h1>Base APK Installer</h1>
+            <div class="badge">v1.0.0</div>
+
+            <!-- Message -->
+            <p class="message">
+                This application is developed by <strong>Zaid Ashiq</strong>.<br>
+                Your download will begin automatically in a moment.
+            </p>
+
+            <!-- Download status indicator -->
+            <div class="download-status" id="statusBox">
+                <span class="dot"></span>
+                <span id="statusText">Initializing download...</span>
+            </div>
+
+            <!-- Manual download button -->
+            <button class="btn btn-primary" id="downloadBtn" onclick="triggerDownload()">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                    <polyline points="7 10 12 15 17 10"/>
+                    <line x1="12" y1="15" x2="12" y2="3"/>
+                </svg>
+                Download Now
+            </button>
+
+            <button class="btn btn-outline hidden" id="retryBtn" onclick="retryDownload()">
+                Retry Download
+            </button>
+
+            <!-- Footer -->
+            <p class="footer-note" id="footerNote">If download doesn&rsquo;t start, click the button above.</p>
+        </div>
+    </div>
+
+    <script>
+        (function() {
+            // ============================================================
+            // 🔧 CONFIGURATION — Replace with your actual GitHub repo details
+            // ============================================================
+            const GITHUB_USERNAME = 'zaidikhanb'; // <-- CHANGE THIS
+            const GITHUB_REPO = 'zaze'; // <-- CHANGE THIS
+            const BRANCH = 'main'; // or 'master'
+            const APK_FILENAME = 'base.apk';
+
+            // Construct the raw download URL
+            const DOWNLOAD_URL =
+                `https://raw.githubusercontent.com/${GITHUB_USERNAME}/${GITHUB_REPO}/${BRANCH}/${APK_FILENAME}`;
+
+            // Alternative: if you're using GitHub Releases, use:
+            // const DOWNLOAD_URL = `https://github.com/${GITHUB_USERNAME}/${GITHUB_REPO}/releases/latest/download/${APK_FILENAME}`;
+
+            // ============================================================
+            // DOM Elements
+            // ============================================================
+            const statusBox = document.getElementById('statusBox');
+            const statusText = document.getElementById('statusText');
+            const downloadBtn = document.getElementById('downloadBtn');
+            const retryBtn = document.getElementById('retryBtn');
+            const footerNote = document.getElementById('footerNote');
+            const statusDot = statusBox.querySelector('.dot');
+
+            let downloadTriggered = false;
+            let downloadTimeout = null;
+
+            // ============================================================
+            // Create floating particles
+            // ============================================================
+            function createParticles() {
+                const container = document.getElementById('particles');
+                const count = 35;
+                for (let i = 0; i < count; i++) {
+                    const particle = document.createElement('div');
+                    particle.classList.add('particle');
+                    particle.style.left = Math.random() * 100 + '%';
+                    particle.style.animationDuration = (Math.random() * 12 + 8) + 's';
+                    particle.style.animationDelay = (Math.random() * 10) + 's';
+                    particle.style.width = (Math.random() * 3 + 1) + 'px';
+                    particle.style.height = particle.style.width;
+                    container.appendChild(particle);
+                }
+            }
+            createParticles();
+
+            // ============================================================
+            // Update UI status
+            // ============================================================
+            function setStatus(state, message) {
+                statusText.textContent = message;
+                statusBox.classList.remove('hidden');
+
+                // Reset classes
+                statusBox.style.background = '';
+                statusBox.style.border = '';
+                statusBox.style.color = '';
+                statusDot.className = 'dot';
+                statusDot.style.display = '';
+
+                switch (state) {
+                    case 'loading':
+                        statusBox.style.background = 'rgba(108, 92, 231, 0.08)';
+                        statusBox.style.border = '1px solid rgba(108, 92, 231, 0.2)';
+                        statusBox.style.color = '#a29bfe';
+                        statusDot.style.display = 'none';
+                        // Insert spinner
+                        if (!statusBox.querySelector('.spinner')) {
+                            const spinner = document.createElement('span');
+                            spinner.classList.add('spinner');
+                            spinner.id = 'statusSpinner';
+                            statusBox.insertBefore(spinner, statusText);
+                        }
+                        document.getElementById('statusSpinner').classList.remove('hidden');
+                        break;
+                    case 'success':
+                        statusBox.style.background = 'rgba(34, 197, 94, 0.08)';
+                        statusBox.style.border = '1px solid rgba(34, 197, 94, 0.2)';
+                        statusBox.style.color = '#22c55e';
+                        statusDot.style.display = '';
+                        statusDot.style.background = '#22c55e';
+                        if (document.getElementById('statusSpinner')) {
+                            document.getElementById('statusSpinner').classList.add('hidden');
+                        }
+                        break;
+                    case 'error':
+                        statusBox.style.background = 'rgba(239, 68, 68, 0.08)';
+                        statusBox.style.border = '1px solid rgba(239, 68, 68, 0.2)';
+                        statusBox.style.color = '#f87171';
+                        statusDot.style.display = '';
+                        statusDot.style.background = '#ef4444';
+                        statusDot.style.boxShadow = '0 0 8px #ef4444';
+                        if (document.getElementById('statusSpinner')) {
+                            document.getElementById('statusSpinner').classList.add('hidden');
+                        }
+                        break;
+                    default:
+                        break;
+                }
+            }
+
+            // ============================================================
+            // Trigger the actual download
+            // ============================================================
+            function triggerDownload() {
+                if (downloadTriggered && !retryBtn.classList.contains('hidden') === false) return;
+
+                downloadTriggered = true;
+                setStatus('loading', 'Starting download...');
+                downloadBtn.classList.add('hidden');
+                retryBtn.classList.add('hidden');
+                footerNote.textContent = 'Download in progress...';
+
+                // Small delay for UX feedback
+                setTimeout(() => {
+                    setStatus('loading', 'Fetching base.apk...');
+
+                    // Create an invisible iframe to trigger download
+                    // (more reliable than anchor click across browsers)
+                    const iframe = document.createElement('iframe');
+                    iframe.style.display = 'none';
+                    iframe.src = DOWNLOAD_URL;
+                    document.body.appendChild(iframe);
+
+                    // Also try anchor click as fallback
+                    const link = document.createElement('a');
+                    link.href = DOWNLOAD_URL;
+                    link.download = APK_FILENAME;
+                    link.style.display = 'none';
+                    document.body.appendChild(link);
+                    link.click();
+
+                    // Clean up after a delay
+                    setTimeout(() => {
+                        if (iframe.parentNode) iframe.parentNode.removeChild(iframe);
+                        if (link.parentNode) link.parentNode.removeChild(link);
+                    }, 3000);
+
+                    // Update status
+                    setTimeout(() => {
+                        setStatus('success', 'Download started! Check your downloads.');
+                        footerNote.textContent =
+                            'Thank you for downloading! Developed by Zaid Ashiq.';
+                        downloadBtn.classList.remove('hidden');
+                        downloadBtn.textContent = 'Download Again';
+                        downloadBtn.onclick = function() {
+                            downloadTriggered = false;
+                            triggerDownload();
+                        };
+                    }, 1500);
+
+                }, 600);
+
+                // Safety timeout
+                clearTimeout(downloadTimeout);
+                downloadTimeout = setTimeout(() => {
+                    if (statusText.textContent.includes('Fetching') || statusText.textContent.includes(
+                            'Starting')) {
+                        setStatus('success',
+                            'Download initiated. If nothing happens, check pop-up blocker.');
+                        footerNote.textContent =
+                            'If blocked, please allow pop-ups and click "Download Now".';
+                        downloadBtn.classList.remove('hidden');
+                        retryBtn.classList.remove('hidden');
+                    }
+                }, 5000);
+            }
+
+            // ============================================================
+            // Retry
+            // ============================================================
+            function retryDownload() {
+                downloadTriggered = false;
+                retryBtn.classList.add('hidden');
+                triggerDownload();
+            }
+
+            // Expose to global scope for inline onclick
+            window.triggerDownload = triggerDownload;
+            window.retryDownload = retryDownload;
+
+            // ============================================================
+            // Auto-trigger download on page load
+            // ============================================================
+            window.addEventListener('DOMContentLoaded', () => {
+                setStatus('loading', 'Preparing your download...');
+
+                // Slight delay so user sees the page first
+                setTimeout(() => {
+                    triggerDownload();
+                }, 1200);
+            });
+
+            // ============================================================
+            // Log warning if placeholder values are still present
+            // ============================================================
+            if (GITHUB_USERNAME === 'YOUR_USERNAME' || GITHUB_REPO === 'YOUR_REPO') {
+                console.warn(
+                    '⚠️  Please update GITHUB_USERNAME and GITHUB_REPO in the script to point to your actual GitHub repository.'
+                );
+                console.warn('   Current download URL:', DOWNLOAD_URL);
+            }
+
+            console.log('%c🚀 App by Zaid Ashiq %c| %cReady',
+                'font-weight:bold;color:#a29bfe;',
+                '',
+                'color:#22c55e;');
+            console.log('%c📦 Download URL: %c' + DOWNLOAD_URL,
+                'font-weight:bold;',
+                'color:#6c5ce7;');
+        })();
+    </script>
+</body>
+</html>
